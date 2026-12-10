@@ -2,8 +2,10 @@ const randtoken = require('rand-token');
 const logger = require('../logger.js');
 const db = require('../db');
 
+if (!process.env.MAILGUN_API_KEY) throw new Error('MAILGUN_API_KEY is not set');
+
 const mailgun = require('mailgun-js')({
-	apiKey: 'a588734ff72e1e669c6c9fa60b20578a-de7062c6-3f620808',
+	apiKey: process.env.MAILGUN_API_KEY,
 	domain: 'mail.like-market.ru'
 });
 

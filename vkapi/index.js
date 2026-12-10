@@ -3,6 +3,7 @@ const utils = require('../utils')
 const db    = require('../db')
 const axios = require('axios-https-proxy-fix')
 
+if (!process.env.VK_CLIENT_SECRET) throw new Error('VK_CLIENT_SECRET is not set');
 
 exports.wall  = require('./wall.js');
 exports.group = require('./group.js');
@@ -22,7 +23,7 @@ exports.authorize = async function(login, password, account_proxy = null, captch
     // Стандартные параметры запроса
     var params = {
         client_id:     2274003,                // Данные от приложения андроид
-        client_secret: 'hHbZxrka2uZ6jB1inYsH', // Данные от приложения андроид
+        client_secret: process.env.VK_CLIENT_SECRET, // Данные от приложения андроид (из окружения)
         grant_type:    'password',
         username:      login,
         password:      password,
