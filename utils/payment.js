@@ -5,8 +5,8 @@ const logger = require('../logger.js')
 const querystring = require('querystring');
 const axios = require('axios')
 
-// wUAlQ4H155j3OyQ
-const secret_key = 'VdTH9K2lTBE3V9q'; // Секретный ключ
+const secret_key = process.env.ANYPAY_SECRET_KEY; // Секретный ключ (из окружения)
+if (!secret_key) throw new Error('ANYPAY_SECRET_KEY is not set');
 const merchant_id = 3567;             // ID проекта в системе «AnyPay»
 
 /**
